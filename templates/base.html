@@ -10,25 +10,21 @@
   <link rel="stylesheet" href="{% static 'css/bambi.css' %}">
   {% block estilos %}{% endblock %}
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 {% block clase_body %}{% endblock %}">
   <a class="visually-hidden-focusable" href="#contido">{% translate "Saltar ao contido" %}</a>
 
-  <header>
+  {# Os escaparates baleiran este bloque: dentro dun centro a cabeceira leva só as súas cores #}
+  <header class="cabeceira-principal sticky-top {% block clase_cabeceira %}cabeceira-dourada{% endblock %}">
     <nav class="navbar navbar-expand-md navbar-dark bg-bambi">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="{% url 'centros:portada' %}">Bambi</a>
+        {# Os escaparates dos centros substitúen a marca polo nome do centro #}
+        {% block marca %}<a class="navbar-brand marca" href="{% url 'centros:portada' %}">Bambi</a>{% endblock %}
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
                 aria-controls="menu-principal" aria-expanded="false" aria-label="{% translate 'Abrir menú' %}">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="menu-principal">
           <ul class="navbar-nav me-auto">
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'centros:portada' %}">{% translate "Inicio" %}</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'catalogo:buscar' %}">{% translate "Buscar" %}</a>
-            </li>
             {% if user.is_authenticated and user.es_lector %}
               <li class="nav-item">
                 <a class="nav-link" href="{% url 'reservas:area_persoal' %}">{% translate "As miñas reservas" %}</a>
@@ -104,13 +100,16 @@
     {% block contido %}{% endblock %}
   </main>
 
-  <footer class="bg-light border-top py-3 mt-5">
+  <footer class="pe-paxina py-4 mt-5">
     <div class="container small text-muted">
-      Bambi · Books, Archives, Media &amp; Bibliographic Information
+      {% block pe %}
+        <span class="marca">Bambi</span> · Books, Archives, Media &amp; Bibliographic Information
+      {% endblock %}
     </div>
   </footer>
 
   <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/bambi.js' %}" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

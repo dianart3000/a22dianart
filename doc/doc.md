@@ -78,7 +78,7 @@ De forma máis detallada estas serán as distintas funcionalidades que se teñen
 1. Tres tipos de usuarios con diferentes permisos (superusuario, administrador de centro e lector).
 2. Permitir ao superusuario dar de alta e de baixa centros.
 3. Visualización da landing page do proxecto e o escaparate de cada centro nos tres idiomas.
-4. Permitir ao administrador de centro personalizar o seu escaparate. É dicir, o logo, cores, tipografía, descrición e localización.
+4. Permitir ao administrador de centro personalizar o seu escaparate. É dicir, o logo, cores, tipografías, imaxe de cabeceira, descrición e localización.
 5. Permitir ao administrador de centro xestionar o catálogo do seu centro. O que inclúe alta, baixa, modificación e cambio dos estados dun libro.
 6. Permitir a un lector darse de alta e reservar libros nos diferentes escaparates dos centros.
 7. Permitir buscar un determinado libro nun centro tanto sexa por título, por ISBN ou autor/a.
@@ -93,8 +93,8 @@ De forma máis detallada estas serán as distintas funcionalidades que se teñen
 #### Incluído no prototipo
 
 - Aplicación monolítica Django con base de datos relacional compartida e separación lóxica dos datos por centro.
-- Escaparate público por libraría ou biblioteca, con marca básica, descrición e localización.
-- Catálogo con título, autoría, ISBN opcional, descrición opcional e estado de dispoñibilidade.
+- Escaparate público por libraría ou biblioteca, coa identidade visual do centro (logo, cores, tipografías e imaxe de cabeceira), descrición e localización enlazada a Google Maps.
+- Catálogo con título, autoría, ISBN opcional, descrición opcional, portada opcional e estado de dispoñibilidade.
 - Busca por título, autor/a e ISBN.
 - Alta e acceso de usuarios, permisos por rol e páxinas de xestión.
 - Reserva, cancelación (só nos 5 minutos seguintes a facer a reserva), caducidade e actualización manual do estado de recollida/prestado.
@@ -125,20 +125,20 @@ O anteproxecto sinala como alternativas «Todos tus libros», de CEGAL, as tenda
 
 ### Funcionalidades
 
-| ID  | Funcionalidade                               | Actor(es)                           | Resultado / criterio de aceptación                                                                                                                                                                        |
-| --- | -------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| F01 | Consultar a portada e os escaparates         | Visitante, lector                   | O catálogo e os datos públicos poden consultarse sen iniciar sesión                                                                                                                                       |
-| F02 | Cambiar idioma                               | Visitante, lector, administrador    | Interface dispoñible en gl, es e en; os contidos do centro poden requirir tradución propia                                                                                                                |
-| F03 | Dar de alta, activar ou desactivar un centro | Superusuario                        | Un centro só aparece publicamente despois da súa activación                                                                                                                                               |
-| F04 | Personalizar escaparate                      | Administrador de centro             | Pode editar logotipo, cores, tipografía dispoñible, descrición e localización do seu centro                                                                                                               |
-| F05 | Xestionar catálogo                           | Administrador de centro             | Pode crear, editar, retirar e cambiar o estado dos libros do seu centro                                                                                                                                   |
-| F06 | Buscar libros                                | Visitante, lector                   | A busca acepta título, autor/a ou ISBN e amosa centro e dispoñibilidade                                                                                                                                   |
-| F07 | Crear conta e iniciar sesión                 | Lector, administrador, superusuario | Cada perfil accede ás vistas e accións autorizadas                                                                                                                                                        |
-| F08 | Reservar un exemplar dispoñible              | Lector                              | Reserva ligada ao centro e exemplar; impídese reservar se non hai dispoñibilidade ou o lector está bloqueado                                                                                              |
-| F09 | Cancelar e consultar reservas                | Lector                              | Só pode consultar as súas propias reservas activas e históricas; pode cancelar unha reserva activa durante os 5 minutos seguintes a facela. Despois dese prazo debe avisar ao centro se non vai recollela |
-| F10 | Xestionar reservas                           | Administrador de centro             | Pode marcar recollida/préstamo, non recollida e devolución cando proceda                                                                                                                                  |
-| F11 | Aplicar caducidade e fiabilidade             | Sistema, administrador, lector      | A reserva caduca segundo prazo configurado; unha non recollida actualiza puntos e bloqueo de forma auditable                                                                                              |
-| F12 | Contabilizar visitas                         | Sistema, administrador              | Amósanse métricas agregadas; non se usa para perfilar visitantes                                                                                                                                          |
+| ID  | Funcionalidade                               | Actor(es)                             | Resultado / criterio de aceptación                                                                                                                                                                        |
+| --- | -------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F01 | Consultar a portada e os escaparates         | Visitante, lector                     | O catálogo e os datos públicos poden consultarse sen iniciar sesión                                                                                                                                       |
+| F02 | Cambiar idioma                               | Visitante, lector, administrador      | Interface dispoñible en gl, es e en; os contidos do centro poden requirir tradución propia                                                                                                                |
+| F03 | Dar de alta, activar ou desactivar un centro | Superusuario                          | Un centro só aparece publicamente despois da súa activación                                                                                                                                               |
+| F04 | Personalizar escaparate                      | Administrador de centro, superusuario | Pode editar logotipo, cores, tipografías (subindo os ficheiros), imaxe de cabeceira, descrición e localización do seu centro; o superusuario pode definilos xa no alta                                    |
+| F05 | Xestionar catálogo                           | Administrador de centro               | Pode crear, editar, retirar e cambiar o estado dos libros do seu centro, e subir a súa portada                                                                                                            |
+| F06 | Buscar libros                                | Visitante, lector                     | A busca acepta título, autor/a ou ISBN e amosa centro e dispoñibilidade                                                                                                                                   |
+| F07 | Crear conta e iniciar sesión                 | Lector, administrador, superusuario   | Cada perfil accede ás vistas e accións autorizadas                                                                                                                                                        |
+| F08 | Reservar un exemplar dispoñible              | Lector                                | Reserva ligada ao centro e exemplar; impídese reservar se non hai dispoñibilidade ou o lector está bloqueado                                                                                              |
+| F09 | Cancelar e consultar reservas                | Lector                                | Só pode consultar as súas propias reservas activas e históricas; pode cancelar unha reserva activa durante os 5 minutos seguintes a facela. Despois dese prazo debe avisar ao centro se non vai recollela |
+| F10 | Xestionar reservas                           | Administrador de centro               | Pode marcar recollida/préstamo, non recollida e devolución cando proceda                                                                                                                                  |
+| F11 | Aplicar caducidade e fiabilidade             | Sistema, administrador, lector        | A reserva caduca segundo prazo configurado; unha non recollida actualiza puntos e bloqueo de forma auditable                                                                                              |
+| F12 | Contabilizar visitas                         | Sistema, administrador                | Amósanse métricas agregadas; non se usa para perfilar visitantes                                                                                                                                          |
 
 ### Tipos de usuarios
 
@@ -185,13 +185,13 @@ Este deseño describe a arquitectura coa que está construído o prototipo acad�
 
 Bambi é unha aplicación monolítica Django. O navegador envía solicitudes HTTPS a Django, que renderiza as páxinas, comproba os permisos, aplica as regras do sistema e consulta a base de datos. A caducidade das reservas execútase cun comando de Django lanzado por unha tarefa programada; non se precisan microservizos nin unha cola de mensaxes.
 
-| Compoñente             | Tecnoloxía                                                                   | Función                                                                |
-| ---------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Interface web          | HTML, plantillas Django, Bootstrap (servido localmente) e CSS propio         | Amosar os escaparates e os paneis adaptados a móbiles e escritorio     |
-| Servidor da aplicación | Python e Django 6.1                                                          | Xestionar sesións, permisos, buscas, catálogo, reservas e visitas      |
-| Base de datos          | SQLite (desenvolvemento e PythonAnywhere) ou PostgreSQL 17 (Docker en local) | Gardar os datos da aplicación                                          |
-| Ficheiros              | Sistema de ficheiros do servidor                                             | Servir os estáticos (`staticfiles/`) e os logotipos subidos (`media/`) |
-| Tarefa programada      | Comando `caducar_reservas`                                                   | Caducar unha vez ao día as reservas co prazo vencido                   |
+| Compoñente             | Tecnoloxía                                                                                                   | Función                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Interface web          | HTML, plantillas Django, Bootstrap e a tipografía Yellowtail (servidos localmente), CSS e JavaScript propios | Amosar os escaparates e os paneis adaptados a móbiles e escritorio, coas animacións da portada                                           |
+| Servidor da aplicación | Python e Django 6.1                                                                                          | Xestionar sesións, permisos, buscas, catálogo, reservas e visitas                                                                        |
+| Base de datos          | SQLite (desenvolvemento e PythonAnywhere) ou PostgreSQL 17 (Docker en local)                                 | Gardar os datos da aplicación                                                                                                            |
+| Ficheiros              | Sistema de ficheiros do servidor                                                                             | Servir os estáticos (`staticfiles/`) e os ficheiros subidos polos centros (`media/`): logos, tipografías, imaxes de cabeceira e portadas |
+| Tarefa programada      | Comando `caducar_reservas`                                                                                   | Caducar unha vez ao día as reservas co prazo vencido                                                                                     |
 
 O fluxo técnico é: **navegador → HTTPS → aplicación Django → ORM de Django → base de datos**. A resposta volve á interface como unha páxina HTML. A tarefa programada consulta e actualiza as reservas vencidas.
 
@@ -229,14 +229,14 @@ Os pasos do despregamento están en [despregamento.md](despregamento.md), e a po
 
 ### Base de Datos
 
-| Entidade          | Campos principais                                                                         | Relacións e regras                                                                         |
-| ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Centro            | id, nome, tipo (libraría/biblioteca), slug, descrición, localización, logo, cores, estado | Ten usuarios administradores, libros e reservas                                            |
-| Usuario           | id, nome visible, correo, hash de contrasinal, idioma, activo                             | Autenticación Django; rol por grupo/permisos; un administrador asociado a un centro        |
-| Libro/Exemplar    | id, centro_id, título, autoría, ISBN, descrición, estado                                  | Pertence a un centro; ISBN non necesariamente único globalmente; estado de dispoñibilidade |
-| Reserva           | id, lector_id, exemplar_id, creado_en, vence_en, estado, puntos_aplicados                 | Pertence a un lector e exemplar; conserva transicións relevantes                           |
-| EventoFiabilidade | id, lector_id, reserva_id, cambio, motivo, creado_en, actor_id                            | Historial auditable de cambios de puntos e bloqueos                                        |
-| Visita agregada   | id, centro_id, día, total                                                                 | Conta diaria por centro, sen almacenar IP ou identificador persistente no deseño inicial   |
+| Entidade          | Campos principais                                                                                                                                                                                        | Relacións e regras                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Centro            | id, nome, tipo (libraría/biblioteca), slug, descrición, localización, logo, cores, tipografía de reserva, ficheiros de tipografía principal e secundaria, imaxe de cabeceira, días para recoller, estado | Ten usuarios administradores, libros e reservas                                            |
+| Usuario           | id, nome visible, correo, hash de contrasinal, idioma, activo                                                                                                                                            | Autenticación Django; rol por grupo/permisos; un administrador asociado a un centro        |
+| Libro/Exemplar    | id, centro_id, título, autoría, ISBN, descrición, portada, estado                                                                                                                                        | Pertence a un centro; ISBN non necesariamente único globalmente; estado de dispoñibilidade |
+| Reserva           | id, lector_id, exemplar_id, creado_en, vence_en, estado, puntos_aplicados                                                                                                                                | Pertence a un lector e exemplar; conserva transicións relevantes                           |
+| EventoFiabilidade | id, lector_id, reserva_id, cambio, motivo, creado_en, actor_id                                                                                                                                           | Historial auditable de cambios de puntos e bloqueos                                        |
+| Visita agregada   | id, centro_id, día, total                                                                                                                                                                                | Conta diaria por centro, sen almacenar IP ou identificador persistente no deseño inicial   |
 
 As relacións entre as entidades son:
 
@@ -259,15 +259,15 @@ O percorrido principal da interface é:
 
 ![Navegación entre pantallas](img/navegacionPantallas.png)
 
-| Pantalla                | Contido principal                                              | Perfil                  |
-| ----------------------- | -------------------------------------------------------------- | ----------------------- |
-| Portada                 | Presentación de Bambi, busca e acceso á lista de centros       | Visitante, lector       |
-| Escaparate              | Identidade do centro, localización, busca e libros dispoñibles | Visitante, lector       |
-| Detalle do libro        | Información bibliográfica, centro e dispoñibilidade            | Visitante, lector       |
-| Confirmación de reserva | Resumo do libro, centro de recollida e prazo                   | Lector                  |
-| Área persoal            | Reservas activas e anteriores, estado e puntos                 | Lector                  |
-| Panel do centro         | Escaparate, catálogo e reservas                                | Administrador de centro |
-| Panel da plataforma     | Centros pendentes, activos e desactivados                      | Superusuario            |
+| Pantalla                | Contido principal                                                                     | Perfil                  |
+| ----------------------- | ------------------------------------------------------------------------------------- | ----------------------- |
+| Portada                 | Presentación de Bambi, busca e centros separados en bibliotecas e librarías           | Visitante, lector       |
+| Escaparate              | Identidade do centro, localización enlazada a Google Maps, busca e libros dispoñibles | Visitante, lector       |
+| Detalle do libro        | Portada, información bibliográfica e dispoñibilidade                                  | Visitante, lector       |
+| Confirmación de reserva | Resumo do libro, centro de recollida e prazo                                          | Lector                  |
+| Área persoal            | Reservas activas e anteriores, estado e puntos                                        | Lector                  |
+| Panel do centro         | Escaparate, catálogo e reservas                                                       | Administrador de centro |
+| Panel da plataforma     | Centros pendentes, activos e desactivados                                             | Superusuario            |
 
 ## Planificación da solución técnica
 
@@ -294,7 +294,7 @@ O percorrido principal da interface é:
 **Materiais e software**
 
 - Ordenador persoal e conexión a Internet xa dispoñibles.
-- Python, Django, SQLite, PostgreSQL, Bootstrap, VS Code e Git.
+- Python, Django, SQLite, PostgreSQL, Bootstrap, a tipografía Yellowtail, VS Code e Git.
 - Servizo de aloxamento de baixo custo para a demostración e dominio.
 - Copias de seguridade e base de datos con datos ficticios.
 
@@ -379,6 +379,23 @@ Esta é unha estimación do valor do traballo: as **200 horas** equivalen a **50
 - **Docker:** `docker compose up` arranca a aplicación cunha base de datos PostgreSQL e carga os datos de demostración.
 - **Regras configurables:** os prazos, os puntos e os días de bloqueo defínense en `bambi/settings.py` (`BAMBI_MINUTOS_CANCELACION`, `BAMBI_PUNTOS_*` e `BAMBI_DIAS_BLOQUEO`).
 
+#### Prototipo final
+
+**Data:** 8 de decembro de 2026
+
+**Descrición:** terceira versión de Bambi, centrada na interface e na identidade visual. A portada recibe un deseño propio inspirado na literatura fantástica e os centros gañan opcións de personalización para que o seu escaparate pareza a súa propia web. O código conta con 95 probas automáticas de Django, que se superan todas.
+
+**Funcionalidades implementadas:**
+
+- **Nova portada:** cabeceira vermella con «Bambi» na tipografía Yellowtail e estrelas que tintinean. Os centros amósanse separados en «Bibliotecas» e «Librarías», e cada un aparece como a tapa dun libro coa súa cor principal.
+- **Estética de libros:** Times New Roman como tipografía xeral, ton de papel, detalles dourados na cabeceira e animacións suaves ao baixar pola páxina. As animacións desactívanse se a persoa ten activada a opción de movemento reducido no seu sistema.
+- **Escaparate como web propia do centro:** dentro dun centro non aparece a marca Bambi nin a súa estética. O menú e o pé levan o nome do centro, e só se usan as súas cores e tipografías.
+- **Personalización ampliada:** o superusuario xa pode escoller cores, tipografías e imaxe ao dar de alta un centro, e o administrador pode cambialas despois desde o panel:
+  - **Tipografía principal e secundaria:** ficheiros WOFF2, WOFF, TTF ou OTF de ata 2 MB. A principal úsase no nome do centro e nos títulos, e a secundaria no resto do texto. Compróbase o contido do ficheiro, non só a extensión.
+  - **Imaxe de cabeceira:** imaxe cadrada á dereita do nome do centro. Adapta o seu tamaño á pantalla e, se non é cadrada, recórtase polo centro sen deformarse.
+- **Localización en Google Maps:** a dirección do centro é unha ligazón que abre a súa busca en Google Maps nunha lapela nova.
+- **Portada dos libros:** o centro pode subir a portada de cada libro. Na ficha do libro amósase en proporción de libro e xa non se repite o centro, que aparece na cabeceira.
+
 ### Observacións
 
 Durante a programación tomáronse algunhas decisións clave para o seu funcionamento como que o lector só poida cancelar durante os 5 minutos seguintes a facer a reserva (BAMBI_MINUTOS_CANCELACION). A cancelación serve para corrixir un erro. Despois, se non vai recoller o libro, ten que avisar ao centro.
@@ -396,3 +413,7 @@ O prototipo previsto permitirá comprobar se Bambi pode facilitar a visibilidade
 ## Referencias, fontes consultadas e recursos externos
 
 - [AEPD: cumprir os deberes de protección de datos](https://www.aepd.es/en/rights-and-duties/fulfill-your-duties).
+- [Documentación de Django](https://docs.djangoproject.com/).
+- [Documentación de Bootstrap 5.3](https://getbootstrap.com/docs/5.3/).
+- [Yellowtail en Google Fonts](https://fonts.google.com/specimen/Yellowtail).
+- [MDN: `object-fit`](https://developer.mozilla.org/docs/Web/CSS/object-fit) e [`prefers-reduced-motion`](https://developer.mozilla.org/docs/Web/CSS/@media/prefers-reduced-motion).

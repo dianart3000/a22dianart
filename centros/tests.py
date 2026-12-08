@@ -61,6 +61,18 @@ class EscaparateTests(TestCase):
         self.assertContains(resposta, '#123456')
         self.assertContains(resposta, 'Georgia')
 
+    def test_localizacion_leva_a_google_maps(self):
+        self.centro.localizacion = 'Praza do Exemplo, 3 · Santiago'
+        self.centro.save()
+        resposta = self.client.get(reverse('centros:escaparate', args=[self.centro.slug]))
+        self.assertContains(resposta, 'https://www.google.com/maps/search/?api=1&amp;query=Praza+do+Exemplo%2C+3+%C2%B7+Santiago')
+        self.assertContains(resposta, 'target="_blank" rel="noopener noreferrer"')
+
+    def test_sen_tipografias_propias_usa_a_de_reserva(self):
+        resposta = self.client.get(reverse('centros:escaparate', args=[self.centro.slug]))
+        self.assertNotContains(resposta, '@font-face')
+        self.assertNotContains(resposta, 'imaxe-cabeceira')
+
     def test_centro_non_activo_da_404(self):
         crear_centro('pendente', estado=Centro.Estado.PENDENTE)
         self.assertEqual(self.client.get(reverse('centros:escaparate', args=['pendente'])).status_code, 404)

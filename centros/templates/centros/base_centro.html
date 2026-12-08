@@ -7,28 +7,65 @@
   :root {
     --bambi-principal: {{ centro.cor_principal }};
     --bambi-secundaria: {{ centro.cor_secundaria }};
+    --bs-body-font-family: {{ centro.familia_tipografica|safe }};
+    --bs-font-sans-serif: {{ centro.familia_tipografica|safe }};
   }
-  .escaparate { font-family: {{ centro.familia_tipografica|safe }}; }
+  {# Tipografías subidas polo centro; se non hai, úsase a tipografía de reserva #}
+  {% if centro.fonte_principal %}
+  @font-face { font-family: "centro-principal"; src: url("{{ centro.fonte_principal.url }}"); font-display: swap; }
+  {% endif %}
+  {% if centro.fonte_secundaria %}
+  @font-face { font-family: "centro-secundaria"; src: url("{{ centro.fonte_secundaria.url }}"); font-display: swap; }
+  {% endif %}
+  .paxina-centro { font-family: {{ centro.familia_tipografica|safe }}; }
+  .escaparate, .pe-paxina {
+    font-family: {% if centro.fonte_secundaria %}"centro-secundaria", {% endif %}{{ centro.familia_tipografica|safe }};
+  }
+  .marca-centro, .escaparate h1, .escaparate h2, .escaparate h3, .escaparate h4 {
+    font-family: {% if centro.fonte_principal %}"centro-principal", {% endif %}{{ centro.familia_tipografica|safe }};
+  }
 </style>
+{% endblock %}
+
+{# Sen a estética de Bambi (papel, ouro, Times): o escaparate só leva a identidade do centro #}
+{% block clase_body %}paxina-centro{% endblock %}
+{% block clase_cabeceira %}{% endblock %}
+
+{# Dentro dun centro a web é a súa: o seu nome no lugar da marca Bambi #}
+{% block marca %}
+  <a class="navbar-brand marca-centro fw-semibold" href="{% url 'centros:escaparate' centro.slug %}">{{ centro.nome }}</a>
+{% endblock %}
+
+{% block pe %}
+  <span class="marca-centro fw-semibold">{{ centro.nome }}</span>{% if centro.localizacion %} · {{ centro.localizacion }}{% endif %}
 {% endblock %}
 
 {% block contido %}
 <div class="escaparate">
   <header class="cabeceira-centro py-4 mb-4">
-    <div class="container d-flex align-items-center gap-3">
+    <div class="container cabeceira-centro-contido">
       {% if centro.logo %}
         <img src="{{ centro.logo.url }}" alt="{% blocktranslate with nome=centro.nome %}Logo de {{ nome }}{% endblocktranslate %}"
              class="logo-centro rounded">
       {% endif %}
-      <div>
+      <div class="cabeceira-centro-texto">
         <p class="mb-1 small text-uppercase">{{ centro.get_tipo_display }}</p>
         <h1 class="h2 mb-1">
           <a href="{% url 'centros:escaparate' centro.slug %}" class="link-body-emphasis text-decoration-none">{{ centro.nome }}</a>
         </h1>
         {% if centro.localizacion %}
-          <p class="mb-0 text-muted">{{ centro.localizacion }}</p>
+          <p class="mb-0">
+            <a href="{{ centro.url_mapa }}" class="ligazon-mapa" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 10 8 16 8 16s5.5-6 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+              {{ centro.localizacion }}<span class="visually-hidden"> ({% translate "abre Google Maps nunha nova lapela" %})</span>
+            </a>
+          </p>
         {% endif %}
       </div>
+      {% if centro.imaxe_cabeceira %}
+        {# Decorativa: o nome do centro xa está no título #}
+        <img src="{{ centro.imaxe_cabeceira.url }}" alt="" class="imaxe-cabeceira">
+      {% endif %}
     </div>
   </header>
 

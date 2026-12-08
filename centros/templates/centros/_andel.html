@@ -1,0 +1,23 @@
+{# Uso: {% include "centros/_andel.html" with centros=... titulo="..." id_titulo="..." %} #}
+<section class="container mb-5" aria-labelledby="{{ id_titulo }}">
+  <h2 id="{{ id_titulo }}" class="h3 mb-4 titulo-seccion titulo-dourado">{{ titulo }}</h2>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-5">
+    {% for centro in centros %}
+      <div class="col">
+        {# Cada centro é a tapa dun libro coa súa cor principal #}
+        <article class="libro" style="--cor-libro: {{ centro.cor_principal }}">
+          <h3>
+            {# stretched-link fai que toda a tarxeta sexa clicable #}
+            <a href="{% url 'centros:escaparate' centro.slug %}" class="stretched-link">{{ centro.nome }}</a>
+          </h3>
+          {% if centro.localizacion %}
+            <p class="localizacion-libro mb-2">{{ centro.localizacion }}</p>
+          {% endif %}
+          {% if centro.descricion %}
+            <p class="descricion-libro mb-0">{{ centro.descricion|truncatewords:25 }}</p>
+          {% endif %}
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+</section>

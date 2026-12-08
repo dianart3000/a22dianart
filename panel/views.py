@@ -70,7 +70,7 @@ def catalogo(request, centro):
 @admin_do_centro
 @require_http_methods(['GET', 'POST'])
 def exemplar_novo(request, centro):
-    form = ExemplarForm(request.POST or None)
+    form = ExemplarForm(request.POST or None, request.FILES or None)
     if request.method == 'POST' and form.is_valid():
         exemplar = form.save(commit=False)
         # O centro sempre é o do panel, nunca un que veña do formulario
@@ -88,13 +88,13 @@ def exemplar_novo(request, centro):
 def exemplar_editar(request, centro, pk):
     exemplar = get_object_or_404(centro.exemplares, pk=pk)
     estado_orixinal = exemplar.estado
-    form = ExemplarForm(request.POST or None, instance=exemplar)
+    form = ExemplarForm(request.POST or None, request.FILES or None, instance=exemplar)
     if request.method == 'POST' and form.is_valid():
         exemplar = form.save(commit=False)
         estado_novo = exemplar.estado
         # Gardamos os datos sen tocar o estado...
         exemplar.estado = estado_orixinal
-        exemplar.save(update_fields=['titulo', 'autoria', 'isbn', 'descricion', 'texto_busca'])
+        exemplar.save(update_fields=['titulo', 'autoria', 'isbn', 'descricion', 'portada', 'texto_busca'])
         # ...e o estado só se segue igual ca cando se abriu o formulario (un lector podería telo reservado)
         if estado_novo != estado_orixinal:
             cambiados = Exemplar.objects.filter(pk=exemplar.pk, estado=estado_orixinal).update(estado=estado_novo)

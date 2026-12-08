@@ -4,7 +4,7 @@
 
 ## Descripción
 
-Bambi é unha proposta de aplicación web para que librerías independentes e bibliotecas pequenas teñan un escaparate dixital propio e poidan ofrecer consulta de catálogo e reservas para recoller presencialmente. Os centros poden personalizar a súa páxina e subir os libros que se poden reservar. Mentras que os lectores buscan títulos, consultan dispoñibilidade e reservan. O proxecto contempla perfís diferenciados, regras de fiabilidade e unha interface personalizable en galego, castelán e inglés.
+Bambi é unha proposta de aplicación web para que librerías independentes e bibliotecas pequenas teñan un escaparate dixital propio e poidan ofrecer consulta de catálogo e reservas para recoller presencialmente. Os centros poden personalizar a súa páxina (logo, cores, tipografías propias e imaxe de cabeceira) e subir os libros que se poden reservar, coa súa portada. Mentres, os lectores buscan títulos, consultan dispoñibilidade e reservan. O proxecto contempla perfís diferenciados, regras de fiabilidade e unha interface personalizable en galego, castelán e inglés.
 
 O obxectivo académico é desenvolver un prototipo funcional despregado con datos ficticios entre setembro e decembro de 2026.
 
@@ -160,7 +160,14 @@ Variables de PostgreSQL, só para Docker en local. Django usa PostgreSQL só se 
 
 ## Uso
 
-Con bambi podemos ver os diferentes escaparates das librarías e bibliotecas da túa contorna, buscar o libro que nos interesa e comprobar se está dispoñible antes de ir presencialmente. Se o está, poderase reservar para recollelo no propio centro. Así, este proxecto apoia o comercio e a cultura locais. Bambi estará dispoñible en galego, castelán e inglés. Todo esto nunha interface amigable e accesible para o usuario e perfectamente adaptable á imaxe de cada centro.
+Con Bambi podemos ver os escaparates das librarías e bibliotecas da nosa contorna, buscar o libro que nos interesa e comprobar se está dispoñible antes de ir presencialmente. Se o está, podemos reservalo para recollelo no propio centro. Así, este proxecto apoia o comercio e a cultura locais.
+
+- **Portada:** busca en todos os centros e listaxe de bibliotecas e librarías.
+- **Escaparate de cada centro:** co seu nome, cores, tipografías e imaxe, como se fose a súa propia web. A dirección abre Google Maps.
+- **Ficha de cada libro:** portada, autoría, ISBN, dispoñibilidade e botón para reservar.
+- **Paneis:** o lector ten a súa área persoal, o administrador xestiona o escaparate, o catálogo e as reservas do seu centro, e o superusuario dá de alta e activa os centros desde o «Panel da plataforma» (`/plataforma/`).
+
+A interface está en galego, castelán e inglés, adáptase a móbiles e escritorio, e respecta a opción de movemento reducido do sistema.
 
 ## Sobre a autora
 

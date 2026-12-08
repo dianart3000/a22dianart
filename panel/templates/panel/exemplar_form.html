@@ -5,7 +5,8 @@
 <div class="col-lg-8">
   <h2 class="h4 mb-3">{% if exemplar %}{% translate "Editar libro" %}{% else %}{% translate "Engadir libro" %}{% endif %}</h2>
 
-  <form method="post" novalidate>
+  {# multipart/form-data é necesario para subir a portada #}
+  <form method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
     {% include "_formulario.html" with form=form %}
     <div class="d-flex flex-wrap gap-2">

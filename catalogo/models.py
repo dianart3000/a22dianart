@@ -22,6 +22,7 @@ class Exemplar(models.Model):
     # Opcional e non único: varios exemplares (ou centros) poden compartir ISBN
     isbn = models.CharField(_('ISBN'), max_length=17, blank=True)
     descricion = models.TextField(_('descrición'), blank=True)
+    portada = models.ImageField(_('portada'), upload_to='portadas/', blank=True)
     estado = models.CharField(_('estado'), max_length=20, choices=Estado.choices, default=Estado.DISPONIBLE)
     creado_en = models.DateTimeField(_('creado en'), auto_now_add=True)
     # Título, autoría e ISBN normalizados (ver busca.py); calcúlase ao gardar

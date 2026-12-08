@@ -1,7 +1,7 @@
 {% extends "centros/base_centro.html" %}
 {% load i18n %}
 
-{% block titulo %}{% translate "Reserva" %} · {{ reserva.exemplar.titulo }} · Bambi{% endblock %}
+{% block titulo %}{% translate "Reserva" %} · {{ reserva.exemplar.titulo }} · {{ centro.nome }}{% endblock %}
 
 {% block contido_centro %}
 <div class="col-lg-7">

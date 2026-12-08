@@ -13,7 +13,10 @@ from .visitas import debe_contar, rexistrar_visita
 def portada(request):
     # Só os centros activados polo superusuario son públicos
     centros = Centro.objects.filter(estado=Centro.Estado.ACTIVO)
-    return render(request, 'centros/portada.html', {'centros': centros})
+    return render(request, 'centros/portada.html', {
+        'bibliotecas': centros.filter(tipo=Centro.Tipo.BIBLIOTECA),
+        'librarias': centros.filter(tipo=Centro.Tipo.LIBRARIA),
+    })
 
 
 @require_GET

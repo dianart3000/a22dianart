@@ -1,10 +1,32 @@
+from urllib.parse import urlencode
+
 from django.conf import settings
-from django.core.validators import RegexValidator
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator, RegexValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 # As cores insírense no CSS do escaparate: só se admite formato #rrggbb
 validar_cor = RegexValidator(r'^#[0-9a-fA-F]{6}$', _('Introduce unha cor en formato #rrggbb'))
+
+EXTENSIONS_FONTE = ['woff2', 'woff', 'ttf', 'otf']
+# Primeiros bytes de cada formato de fonte: evita que se suba outra cousa co nome cambiado
+FIRMAS_FONTE = (b'wOF2', b'wOFF', b'\x00\x01\x00\x00', b'OTTO', b'true')
+TAMANO_MAXIMO_FONTE = 2 * 1024 * 1024
+
+
+def validar_fonte(ficheiro):
+    # Só se comproban os ficheiros novos, non os que xa estaban gardados
+    if getattr(ficheiro, '_committed', False):
+        return
+    if ficheiro.size > TAMANO_MAXIMO_FONTE:
+        raise ValidationError(_('A tipografía non pode ocupar máis de 2 MB.'))
+    posicion = ficheiro.tell()
+    ficheiro.seek(0)
+    cabeceira = ficheiro.read(4)
+    ficheiro.seek(posicion)
+    if cabeceira not in FIRMAS_FONTE:
+        raise ValidationError(_('O ficheiro non é unha tipografía válida (WOFF2, WOFF, TTF ou OTF).'))
 
 FAMILIAS_TIPOGRAFICAS = {
     'sans': 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
@@ -41,6 +63,17 @@ class Centro(models.Model):
     cor_principal = models.CharField(_('cor principal'), max_length=7, default='#2f5d50', validators=[validar_cor])
     cor_secundaria = models.CharField(_('cor secundaria'), max_length=7, default='#f4efe6', validators=[validar_cor])
     tipografia = models.CharField(_('tipografía'), max_length=10, choices=Tipografia.choices, default=Tipografia.SANS)
+    # Tipografías propias (opcionais): a principal para títulos e nome, a secundaria para o texto
+    fonte_principal = models.FileField(
+        _('tipografía principal'), upload_to='fontes/', blank=True,
+        validators=[FileExtensionValidator(EXTENSIONS_FONTE), validar_fonte],
+    )
+    fonte_secundaria = models.FileField(
+        _('tipografía secundaria'), upload_to='fontes/', blank=True,
+        validators=[FileExtensionValidator(EXTENSIONS_FONTE), validar_fonte],
+    )
+    # Imaxe que se amosa á dereita da cabeceira do escaparate
+    imaxe_cabeceira = models.ImageField(_('imaxe da cabeceira'), upload_to='cabeceiras/', blank=True)
 
     # Días que ten o lector para recoller unha reserva
     dias_reserva = models.PositiveSmallIntegerField(_('días para recoller'), default=3)
@@ -70,6 +103,13 @@ class Centro(models.Model):
     @property
     def familia_tipografica(self):
         return FAMILIAS_TIPOGRAFICAS.get(self.tipografia, FAMILIAS_TIPOGRAFICAS['sans'])
+
+    @property
+    def url_mapa(self):
+        """Busca da localización en Google Maps."""
+        if not self.localizacion:
+            return ''
+        return 'https://www.google.com/maps/search/?' + urlencode({'api': 1, 'query': self.localizacion})
 
 
 class Visita(models.Model):

@@ -2,13 +2,13 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 21:07+0100\n"
+"POT-Creation-Date: 2026-12-08 20:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,7 +34,7 @@ msgstr "Prestado"
 msgid "Retirado"
 msgstr "Retirado"
 
-#: .\catalogo\models.py:19 .\centros\models.py:59 .\centros\models.py:81
+#: .\catalogo\models.py:19 .\centros\models.py:92 .\centros\models.py:121
 msgid "centro"
 msgstr "centro"
 
@@ -50,24 +50,28 @@ msgstr "autoría"
 msgid "ISBN"
 msgstr "ISBN"
 
-#: .\catalogo\models.py:24 .\centros\models.py:35
+#: .\catalogo\models.py:24 .\centros\models.py:57
 msgid "descrición"
 msgstr "descripción"
 
-#: .\catalogo\models.py:25 .\centros\models.py:37 .\reservas\models.py:25
+#: .\catalogo\models.py:25
+msgid "portada"
+msgstr "portada"
+
+#: .\catalogo\models.py:26 .\centros\models.py:59 .\reservas\models.py:25
 msgid "estado"
 msgstr "estado"
 
-#: .\catalogo\models.py:26 .\centros\models.py:56 .\reservas\models.py:26
+#: .\catalogo\models.py:27 .\centros\models.py:89 .\reservas\models.py:26
 #: .\reservas\models.py:80
 msgid "creado en"
 msgstr "creado el"
 
-#: .\catalogo\models.py:31 .\reservas\models.py:24
+#: .\catalogo\models.py:32 .\reservas\models.py:24
 msgid "exemplar"
 msgstr "ejemplar"
 
-#: .\catalogo\models.py:32
+#: .\catalogo\models.py:33
 msgid "exemplares"
 msgstr "ejemplares"
 
@@ -77,7 +81,6 @@ msgid "Título, autor/a ou ISBN"
 msgstr "Título, autor/a o ISBN"
 
 #: .\catalogo\templates\catalogo\_formulario_busca.html:8
-#: .\templates\base.html:30
 msgid "Buscar"
 msgstr "Buscar"
 
@@ -99,7 +102,7 @@ msgid "Buscar libros"
 msgstr "Buscar libros"
 
 #: .\catalogo\templates\catalogo\buscar.html:9
-#: .\centros\templates\centros\portada.html:14
+#: .\centros\templates\centros\portada.html:20
 msgid "Buscar en todos os centros"
 msgstr "Buscar en todos los centros"
 
@@ -123,132 +126,155 @@ msgstr "Ruta de navegación"
 msgid "Catálogo"
 msgstr "Catálogo"
 
-#: .\catalogo\templates\catalogo\detalle.html:24
-#: .\panel\templates\panel\plataforma\inicio.html:35
-#: .\reservas\templates\reservas\area_persoal.html:55
-msgid "Centro"
-msgstr "Centro"
+#: .\catalogo\templates\catalogo\detalle.html:19
+#, python-format
+msgid "Portada de %(titulo)s"
+msgstr "Portada de %(titulo)s"
 
-#: .\catalogo\templates\catalogo\detalle.html:35
+#: .\catalogo\templates\catalogo\detalle.html:42
 msgid "Xa tes este libro reservado."
 msgstr "Ya tienes este libro reservado."
 
-#: .\catalogo\templates\catalogo\detalle.html:36
+#: .\catalogo\templates\catalogo\detalle.html:43
 msgid "Ver a reserva"
 msgstr "Ver la reserva"
 
-#: .\catalogo\templates\catalogo\detalle.html:41
+#: .\catalogo\templates\catalogo\detalle.html:48
 msgid "Reservar"
 msgstr "Reservar"
 
-#: .\catalogo\templates\catalogo\detalle.html:43
+#: .\catalogo\templates\catalogo\detalle.html:50
 msgid "Necesitas unha conta de lector para reservar."
 msgstr "Necesitas una cuenta de lector para reservar."
 
-#: .\catalogo\templates\catalogo\detalle.html:47
+#: .\catalogo\templates\catalogo\detalle.html:54
 msgid "Este exemplar non se pode reservar agora mesmo."
 msgstr "Este ejemplar no se puede reservar ahora mismo."
 
-#: .\centros\models.py:7
+#: .\centros\models.py:10
 msgid "Introduce unha cor en formato #rrggbb"
 msgstr "Introduce un color en formato #rrggbb"
 
-#: .\centros\models.py:18
+#: .\centros\models.py:23
+msgid "A tipografía non pode ocupar máis de 2 MB."
+msgstr "La tipografía no puede ocupar más de 2 MB."
+
+#: .\centros\models.py:29
+msgid "O ficheiro non é unha tipografía válida (WOFF2, WOFF, TTF ou OTF)."
+msgstr "El archivo no es una tipografía válida (WOFF2, WOFF, TTF u OTF)."
+
+#: .\centros\models.py:40
 msgid "Libraría"
 msgstr "Librería"
 
-#: .\centros\models.py:19
+#: .\centros\models.py:41
 msgid "Biblioteca"
 msgstr "Biblioteca"
 
-#: .\centros\models.py:22
+#: .\centros\models.py:44
 msgid "Pendente"
 msgstr "Pendiente"
 
-#: .\centros\models.py:23
+#: .\centros\models.py:45
 msgid "Activo"
 msgstr "Activo"
 
-#: .\centros\models.py:24
+#: .\centros\models.py:46
 msgid "Desactivado"
 msgstr "Desactivado"
 
-#: .\centros\models.py:27
+#: .\centros\models.py:49
 msgid "Sen serifa"
 msgstr "Sin serifa"
 
-#: .\centros\models.py:28
+#: .\centros\models.py:50
 msgid "Con serifa"
 msgstr "Con serifa"
 
-#: .\centros\models.py:29
+#: .\centros\models.py:51
 msgid "Monoespazada"
 msgstr "Monoespaciada"
 
-#: .\centros\models.py:31
+#: .\centros\models.py:53
 msgid "nome"
 msgstr "nombre"
 
-#: .\centros\models.py:32
+#: .\centros\models.py:54
 msgid "tipo"
 msgstr "tipo"
 
-#: .\centros\models.py:34
+#: .\centros\models.py:56
 msgid "slug"
 msgstr "slug"
 
-#: .\centros\models.py:36
+#: .\centros\models.py:58
 msgid "localización"
 msgstr "ubicación"
 
-#: .\centros\models.py:40
+#: .\centros\models.py:62
 msgid "logo"
 msgstr "logo"
 
-#: .\centros\models.py:41
+#: .\centros\models.py:63
 msgid "cor principal"
 msgstr "color principal"
 
-#: .\centros\models.py:42
+#: .\centros\models.py:64
 msgid "cor secundaria"
 msgstr "color secundario"
 
-#: .\centros\models.py:43
+#: .\centros\models.py:65
 msgid "tipografía"
 msgstr "tipografía"
 
-#: .\centros\models.py:46
+#: .\centros\models.py:68
+msgid "tipografía principal"
+msgstr "tipografía principal"
+
+#: .\centros\models.py:72
+msgid "tipografía secundaria"
+msgstr "tipografía secundaria"
+
+#: .\centros\models.py:76
+msgid "imaxe da cabeceira"
+msgstr "imagen de la cabecera"
+
+#: .\centros\models.py:79
 msgid "días para recoller"
 msgstr "días para recoger"
 
-#: .\centros\models.py:53
+#: .\centros\models.py:86
 msgid "administradores"
 msgstr "administradores"
 
-#: .\centros\models.py:60
+#: .\centros\models.py:93
 msgid "centros"
 msgstr "centros"
 
-#: .\centros\models.py:82
+#: .\centros\models.py:122
 msgid "día"
 msgstr "día"
 
-#: .\centros\models.py:83
+#: .\centros\models.py:123
 msgid "total"
 msgstr "total"
 
-#: .\centros\models.py:86
+#: .\centros\models.py:126
 msgid "visita"
 msgstr "visita"
 
-#: .\centros\models.py:87
+#: .\centros\models.py:127
 msgid "visitas"
 msgstr "visitas"
 
-#: .\centros\templates\centros\base_centro.html:20
+#: .\centros\templates\centros\base_centro.html:48
 #, python-format
 msgid "Logo de %(nome)s"
 msgstr "Logo de %(nome)s"
+
+#: .\centros\templates\centros\base_centro.html:60
+msgid "abre Google Maps nunha nova lapela"
+msgstr "abre Google Maps en una nueva pestaña"
 
 #: .\centros\templates\centros\escaparate.html:16
 #, python-format
@@ -267,11 +293,11 @@ msgstr "Este centro aún no ha publicado libros."
 msgid "Librarías e bibliotecas da túa contorna"
 msgstr "Librerías y bibliotecas de tu entorno"
 
-#: .\centros\templates\centros\portada.html:9
+#: .\centros\templates\centros\portada.html:11
 msgid "Atopa o teu próximo libro preto de ti"
 msgstr "Encuentra tu próximo libro cerca de ti"
 
-#: .\centros\templates\centros\portada.html:11
+#: .\centros\templates\centros\portada.html:18
 msgid ""
 "Consulta o catálogo das librarías e bibliotecas da túa contorna, comproba se "
 "o libro está dispoñible e resérvao para recollelo en persoa."
@@ -279,19 +305,30 @@ msgstr ""
 "Consulta el catálogo de las librerías y bibliotecas de tu entorno, comprueba "
 "si el libro está disponible y resérvalo para recogerlo en persona."
 
-#: .\centros\templates\centros\portada.html:22
-msgid "Centros"
-msgstr "Centros"
+#: .\centros\templates\centros\portada.html:28
+msgid "Bibliotecas"
+msgstr "Bibliotecas"
 
-#: .\centros\templates\centros\portada.html:49
+#: .\centros\templates\centros\portada.html:33
+msgid "Librarías"
+msgstr "Librerías"
+
+#: .\centros\templates\centros\portada.html:39
 msgid "Aínda non hai centros dispoñibles."
 msgstr "Aún no hay centros disponibles."
 
-#: .\panel\forms.py:16
+#: .\panel\forms.py:20
 msgid "Opcional. 10 ou 13 díxitos, con ou sen guións."
 msgstr "Opcional. 10 o 13 dígitos, con o sin guiones."
 
-#: .\panel\forms.py:24
+#: .\panel\forms.py:21
+msgid ""
+"Opcional. Foto ou imaxe da cuberta do libro, de ata 3 MB; mellor en vertical."
+msgstr ""
+"Opcional. Foto o imagen de la cubierta del libro, de hasta 3 MB; mejor en "
+"vertical."
+
+#: .\panel\forms.py:30
 msgid ""
 "Este exemplar ten unha reserva ou préstamo en curso; o estado cámbiase desde "
 "Reservas."
@@ -299,17 +336,25 @@ msgstr ""
 "Este ejemplar tiene una reserva o préstamo en curso; el estado se cambia "
 "desde Reservas."
 
-#: .\panel\forms.py:28
+#: .\panel\forms.py:34
 msgid ""
 "«Prestado» permite rexistrar un préstamo feito no mostrador, sen reserva."
 msgstr ""
 "«Prestado» permite registrar un préstamo hecho en el mostrador, sin reserva."
 
-#: .\panel\forms.py:47
+#: .\panel\forms.py:53
 msgid "O ISBN debe ter 10 ou 13 díxitos."
 msgstr "El ISBN debe tener 10 o 13 dígitos."
 
-#: .\panel\forms.py:64
+#: .\panel\forms.py:57
+msgid "A portada non pode ocupar máis de 3 MB."
+msgstr "La portada no puede ocupar más de 3 MB."
+
+#: .\panel\forms.py:74
+msgid "Tipografía de reserva"
+msgstr "Tipografía de reserva"
+
+#: .\panel\forms.py:78
 msgid ""
 "Úsase no menú e nos botóns: escolle unha cor escura para que o texto branco "
 "se lea ben."
@@ -317,19 +362,52 @@ msgstr ""
 "Se usa en el menú y en los botones: elige un color oscuro para que el texto "
 "blanco se lea bien."
 
-#: .\panel\forms.py:65
+#: .\panel\forms.py:79
+msgid "Fondo da cabeceira do escaparate: mellor unha cor clara."
+msgstr "Fondo de la cabecera del escaparate: mejor un color claro."
+
+#: .\panel\forms.py:80
+msgid "Úsase se non subes ficheiros de tipografía, e mentres estes se cargan."
+msgstr "Se usa si no subes archivos de tipografía, y mientras estos se cargan."
+
+#: .\panel\forms.py:81
+msgid ""
+"Para o nome do centro e os títulos. Ficheiro WOFF2, WOFF, TTF ou OTF de ata "
+"2 MB; comproba que a súa licenza permite usala na web."
+msgstr ""
+"Para el nombre del centro y los títulos. Archivo WOFF2, WOFF, TTF u OTF de "
+"hasta 2 MB; comprueba que su licencia permite usarla en la web."
+
+#: .\panel\forms.py:82
+msgid ""
+"Para o resto do texto do escaparate. Mesmos formatos e límite ca a principal."
+msgstr ""
+"Para el resto del texto del escaparate. Mismos formatos y límite que la "
+"principal."
+
+#: .\panel\forms.py:83
+msgid ""
+"Imaxe cadrada que aparece á dereita da cabeceira do escaparate; se non é "
+"cadrada, recórtase polo centro. Ata 5 MB."
+msgstr "Imagen cuadrada que aparece a la derecha de la cabecera del escaparate; si no es cuadrada, se recorta por el centro. Hasta 5 MB."
+
+#: .\panel\forms.py:96
+msgid "A imaxe non pode ocupar máis de 5 MB."
+msgstr "La imagen no puede ocupar más de 5 MB."
+
+#: .\panel\forms.py:113
 msgid "Días que ten o lector para recoller unha reserva (entre 1 e 30)."
 msgstr "Días que tiene el lector para recoger una reserva (entre 1 y 30)."
 
-#: .\panel\forms.py:71
+#: .\panel\forms.py:119
 msgid "Indica un valor entre 1 e 30 días."
 msgstr "Indica un valor entre 1 y 30 días."
 
-#: .\panel\forms.py:78
+#: .\panel\forms.py:123
 msgid "O logo non pode ocupar máis de 2 MB."
 msgstr "El logo no puede ocupar más de 2 MB."
 
-#: .\panel\forms_plataforma.py:16
+#: .\panel\forms_plataforma.py:23
 msgid ""
 "Parte da URL do escaparate (/centro/<slug>/). Se o deixas baleiro, xérase a "
 "partir do nome."
@@ -337,45 +415,45 @@ msgstr ""
 "Parte de la URL del escaparate (/centro/<slug>/). Si lo dejas vacío, se "
 "genera a partir del nombre."
 
-#: .\panel\forms_plataforma.py:25
+#: .\panel\forms_plataforma.py:45
 msgid "Indica un slug válido."
 msgstr "Indica un slug válido."
 
-#: .\panel\forms_plataforma.py:37
+#: .\panel\forms_plataforma.py:57
 msgid "Correo do administrador"
 msgstr "Correo del administrador"
 
-#: .\panel\forms_plataforma.py:38
+#: .\panel\forms_plataforma.py:58
 msgid "Nome visible"
 msgstr "Nombre visible"
 
-#: .\panel\forms_plataforma.py:40
+#: .\panel\forms_plataforma.py:60
 msgid "Contrasinal inicial"
 msgstr "Contraseña inicial"
 
-#: .\panel\forms_plataforma.py:41
+#: .\panel\forms_plataforma.py:61
 msgid "Só se a conta é nova. Comunícalla ao centro por unha canle segura."
 msgstr ""
 "Solo si la cuenta es nueva. Comunícasela al centro por un canal seguro."
 
-#: .\panel\forms_plataforma.py:43
+#: .\panel\forms_plataforma.py:63
 msgid "Repite o contrasinal"
 msgstr "Repite la contraseña"
 
-#: .\panel\forms_plataforma.py:56
+#: .\panel\forms_plataforma.py:76
 msgid "Este correo pertence a unha conta que non é de administrador de centro."
 msgstr ""
 "Este correo pertenece a una cuenta que no es de administrador de centro."
 
-#: .\panel\forms_plataforma.py:58
+#: .\panel\forms_plataforma.py:78
 msgid "Esta persoa xa administra o centro."
 msgstr "Esta persona ya administra el centro."
 
-#: .\panel\forms_plataforma.py:69
+#: .\panel\forms_plataforma.py:89
 msgid "As contas novas necesitan un contrasinal inicial."
 msgstr "Las cuentas nuevas necesitan una contraseña inicial."
 
-#: .\panel\forms_plataforma.py:71
+#: .\panel\forms_plataforma.py:91
 msgid "Os contrasinais non coinciden."
 msgstr "Las contraseñas no coinciden."
 
@@ -384,8 +462,12 @@ msgid "Visitas ao escaparate"
 msgstr "Visitas al escaparate"
 
 #: .\panel\templates\panel\_visitas.html:6
-msgid "Cóntase cada entrada ao escaparate, sen gardar ningún dato das persoas visitantes. Non se contan as visitas do persoal do centro."
-msgstr "Se cuenta cada entrada al escaparate, sin guardar ningún dato de las personas visitantes. No se cuentan las visitas del personal del centro."
+msgid ""
+"Cóntase cada entrada ao escaparate, sen gardar ningún dato das persoas "
+"visitantes. Non se contan as visitas do persoal do centro."
+msgstr ""
+"Se cuenta cada entrada al escaparate, sin guardar ningún dato de las "
+"personas visitantes. No se cuentan las visitas del personal del centro."
 
 #: .\panel\templates\panel\_visitas.html:11
 msgid "Hoxe"
@@ -423,7 +505,7 @@ msgstr "Visitas"
 msgid "Panel"
 msgstr "Panel"
 
-#: .\panel\templates\panel\base_panel.html:10 .\templates\base.html:38
+#: .\panel\templates\panel\base_panel.html:10 .\templates\base.html:34
 msgid "Panel do centro"
 msgstr "Panel del centro"
 
@@ -522,21 +604,21 @@ msgstr "Guardar cambios"
 msgid "Editar libro"
 msgstr "Editar libro"
 
-#: .\panel\templates\panel\exemplar_form.html:12
+#: .\panel\templates\panel\exemplar_form.html:13
 msgid "Gardar"
 msgstr "Guardar"
 
-#: .\panel\templates\panel\exemplar_form.html:14
+#: .\panel\templates\panel\exemplar_form.html:15
 msgid "Gardar e engadir outro"
 msgstr "Guardar y añadir otro"
 
-#: .\panel\templates\panel\exemplar_form.html:16
-#: .\panel\templates\panel\plataforma\centro_novo.html:33
+#: .\panel\templates\panel\exemplar_form.html:17
+#: .\panel\templates\panel\plataforma\centro_novo.html:34
 #: .\reservas\templates\reservas\area_persoal.html:31
 msgid "Cancelar"
 msgstr "Cancelar"
 
-#: .\panel\templates\panel\exemplar_form.html:22
+#: .\panel\templates\panel\exemplar_form.html:23
 msgid ""
 "Para quitar un libro do catálogo público, cambia o seu estado a «Retirado». "
 "Non se borra para conservar o historial de reservas."
@@ -556,7 +638,7 @@ msgstr "Aún no tienes ningún centro asignado. Contacta con la plataforma."
 #: .\panel\templates\panel\plataforma\centro_detalle.html:10
 #: .\panel\templates\panel\plataforma\centro_novo.html:10
 #: .\panel\templates\panel\plataforma\inicio.html:4
-#: .\panel\templates\panel\plataforma\inicio.html:10 .\templates\base.html:42
+#: .\panel\templates\panel\plataforma\inicio.html:10 .\templates\base.html:38
 msgid "Panel da plataforma"
 msgstr "Panel de la plataforma"
 
@@ -650,21 +732,21 @@ msgstr ""
 "existencia. El centro se crea como «Pendiente» y no será público hasta que "
 "lo actives."
 
-#: .\panel\templates\panel\plataforma\centro_novo.html:23
+#: .\panel\templates\panel\plataforma\centro_novo.html:24
 msgid "Datos do centro"
 msgstr "Datos del centro"
 
-#: .\panel\templates\panel\plataforma\centro_novo.html:27
+#: .\panel\templates\panel\plataforma\centro_novo.html:28
 msgid "Primeiro administrador"
 msgstr "Primer administrador"
 
-#: .\panel\templates\panel\plataforma\centro_novo.html:28
+#: .\panel\templates\panel\plataforma\centro_novo.html:29
 msgid ""
 "Se o correo xa ten unha conta de administrador, non fai falta contrasinal."
 msgstr ""
 "Si el correo ya tiene una cuenta de administrador, no hace falta contraseña."
 
-#: .\panel\templates\panel\plataforma\centro_novo.html:32
+#: .\panel\templates\panel\plataforma\centro_novo.html:33
 msgid "Crear centro"
 msgstr "Crear centro"
 
@@ -678,6 +760,11 @@ msgstr[1] "%(total)s lectores registrados"
 #: .\panel\templates\panel\plataforma\inicio.html:18
 msgid "Centros por estado"
 msgstr "Centros por estado"
+
+#: .\panel\templates\panel\plataforma\inicio.html:35
+#: .\reservas\templates\reservas\area_persoal.html:55
+msgid "Centro"
+msgstr "Centro"
 
 #: .\panel\templates\panel\plataforma\inicio.html:36
 msgid "Tipo"
@@ -819,8 +906,12 @@ msgid "Reserva marcada como recollida."
 msgstr "Reserva marcada como recogida."
 
 #: .\panel\views.py:129
-msgid "Reserva marcada como non recollida. O libro volve estar dispoñible e o lector recibe unha penalización."
-msgstr "Reserva marcada como no recogida. El libro vuelve a estar disponible y el lector recibe una penalización."
+msgid ""
+"Reserva marcada como non recollida. O libro volve estar dispoñible e o "
+"lector recibe unha penalización."
+msgstr ""
+"Reserva marcada como no recogida. El libro vuelve a estar disponible y el "
+"lector recibe una penalización."
 
 #: .\panel\views.py:130
 msgid "Devolución rexistrada. O libro volve estar dispoñible."
@@ -939,8 +1030,12 @@ msgstr "Solo las cuentas de lector pueden reservar libros."
 
 #: .\reservas\servizos.py:34
 #, python-format
-msgid "A túa conta está bloqueada para reservar ata o %(data)s por non recoller reservas."
-msgstr "Tu cuenta está bloqueada para reservar hasta el %(data)s por no recoger reservas."
+msgid ""
+"A túa conta está bloqueada para reservar ata o %(data)s por non recoller "
+"reservas."
+msgstr ""
+"Tu cuenta está bloqueada para reservar hasta el %(data)s por no recoger "
+"reservas."
 
 #: .\reservas\servizos.py:46 .\reservas\servizos.py:57
 msgid "Este libro xa non está dispoñible."
@@ -969,8 +1064,12 @@ msgstr "Solo las bibliotecas registran devoluciones."
 
 #: .\reservas\templates\reservas\_aviso_bloqueo.html:5
 #, python-format
-msgid "Non podes facer reservas ata o %(data)s porque non recolliches varias reservas."
-msgstr "No puedes hacer reservas hasta el %(data)s porque no recogiste varias reservas."
+msgid ""
+"Non podes facer reservas ata o %(data)s porque non recolliches varias "
+"reservas."
+msgstr ""
+"No puedes hacer reservas hasta el %(data)s porque no recogiste varias "
+"reservas."
 
 #: .\reservas\templates\reservas\_aviso_cancelacion.html:5
 #, python-format
@@ -985,7 +1084,7 @@ msgstr ""
 
 #: .\reservas\templates\reservas\area_persoal.html:4
 #: .\reservas\templates\reservas\area_persoal.html:8
-#: .\reservas\templates\reservas\detalle.html:33 .\templates\base.html:34
+#: .\reservas\templates\reservas\detalle.html:33 .\templates\base.html:30
 msgid "As miñas reservas"
 msgstr "Mis reservas"
 
@@ -1027,10 +1126,22 @@ msgstr "el bloqueo llega a los %(puntos_bloqueo)s"
 
 #: .\reservas\templates\reservas\area_persoal.html:84
 #, python-format
-msgid "Cada reserva que non recolles suma un punto e cada reserva recollida resta un. Ao chegar ao límite non poderás reservar durante %(dias)s día e os puntos volven a cero."
-msgid_plural "Cada reserva que non recolles suma un punto e cada reserva recollida resta un. Ao chegar ao límite non poderás reservar durante %(dias)s días e os puntos volven a cero."
-msgstr[0] "Cada reserva que no recoges suma un punto y cada reserva recogida resta uno. Al llegar al límite no podrás reservar durante %(dias)s día y los puntos vuelven a cero."
-msgstr[1] "Cada reserva que no recoges suma un punto y cada reserva recogida resta uno. Al llegar al límite no podrás reservar durante %(dias)s días y los puntos vuelven a cero."
+msgid ""
+"Cada reserva que non recolles suma un punto e cada reserva recollida resta "
+"un. Ao chegar ao límite non poderás reservar durante %(dias)s día e os "
+"puntos volven a cero."
+msgid_plural ""
+"Cada reserva que non recolles suma un punto e cada reserva recollida resta "
+"un. Ao chegar ao límite non poderás reservar durante %(dias)s días e os "
+"puntos volven a cero."
+msgstr[0] ""
+"Cada reserva que no recoges suma un punto y cada reserva recogida resta uno. "
+"Al llegar al límite no podrás reservar durante %(dias)s día y los puntos "
+"vuelven a cero."
+msgstr[1] ""
+"Cada reserva que no recoges suma un punto y cada reserva recogida resta uno. "
+"Al llegar al límite no podrás reservar durante %(dias)s días y los puntos "
+"vuelven a cero."
 
 #: .\reservas\templates\reservas\area_persoal.html:89
 msgid "Últimos cambios de fiabilidade"
@@ -1127,34 +1238,30 @@ msgstr "Reserva cancelada."
 msgid "Saltar ao contido"
 msgstr "Saltar al contenido"
 
-#: .\templates\base.html:21
+#: .\templates\base.html:23
 msgid "Abrir menú"
 msgstr "Abrir menú"
 
-#: .\templates\base.html:27
-msgid "Inicio"
-msgstr "Inicio"
-
-#: .\templates\base.html:60
+#: .\templates\base.html:56
 msgid "Pechar sesión"
 msgstr "Cerrar sesión"
 
-#: .\templates\base.html:67 .\usuarios\templates\usuarios\entrar.html:4
+#: .\templates\base.html:63 .\usuarios\templates\usuarios\entrar.html:4
 #: .\usuarios\templates\usuarios\entrar.html:10
 #: .\usuarios\templates\usuarios\rexistro.html:22
 msgid "Iniciar sesión"
 msgstr "Iniciar sesión"
 
-#: .\templates\base.html:70 .\usuarios\templates\usuarios\rexistro.html:4
+#: .\templates\base.html:66 .\usuarios\templates\usuarios\rexistro.html:4
 #: .\usuarios\templates\usuarios\rexistro.html:17
 msgid "Crear conta"
 msgstr "Crear cuenta"
 
-#: .\templates\base.html:79
+#: .\templates\base.html:75
 msgid "Idioma"
 msgstr "Idioma"
 
-#: .\templates\base.html:86
+#: .\templates\base.html:82
 msgid "Cambiar"
 msgstr "Cambiar"
 
@@ -1257,3 +1364,9 @@ msgstr "¿Ya tienes cuenta?"
 #: .\usuarios\views.py:77
 msgid "Conta creada. Benvido/a a Bambi!"
 msgstr "Cuenta creada. ¡Bienvenido/a a Bambi!"
+
+#~ msgid "Centros"
+#~ msgstr "Centros"
+
+#~ msgid "Inicio"
+#~ msgstr "Inicio"

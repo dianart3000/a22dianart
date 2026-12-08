@@ -7,17 +7,37 @@ from bambi.forms import BootstrapMixin
 from centros.models import Centro
 from usuarios.models import Usuario
 
+from .forms import (
+    CAMPOS_PERSONALIZACION, HELP_PERSONALIZACION, LABELS_PERSONALIZACION, WIDGETS_PERSONALIZACION, PersonalizacionMixin,
+)
 
-class CentroAltaForm(BootstrapMixin, forms.ModelForm):
+
+class CentroAltaForm(PersonalizacionMixin, BootstrapMixin, forms.ModelForm):
     class Meta:
         model = Centro
-        fields = ['nome', 'tipo', 'slug', 'localizacion', 'descricion']
-        widgets = {'descricion': forms.Textarea(attrs={'rows': 3})}
-        help_texts = {'slug': _('Parte da URL do escaparate (/centro/<slug>/). Se o deixas baleiro, xérase a partir do nome.')}
+        fields = ['nome', 'tipo', 'slug', 'localizacion', 'descricion', *CAMPOS_PERSONALIZACION]
+        widgets = {'descricion': forms.Textarea(attrs={'rows': 3}), **WIDGETS_PERSONALIZACION}
+        labels = LABELS_PERSONALIZACION
+        help_texts = {
+            **HELP_PERSONALIZACION,
+            'slug': _('Parte da URL do escaparate (/centro/<slug>/). Se o deixas baleiro, xérase a partir do nome.'),
+        }
+
+    # A identidade visual é opcional no alta: o que quede baleiro toma o valor por defecto do modelo
+    CAMPOS_CON_DEFECTO = ['cor_principal', 'cor_secundaria', 'tipografia']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['slug'].required = False
+        for nome in self.CAMPOS_CON_DEFECTO:
+            self.fields[nome].required = False
+
+    def clean(self):
+        datos = super().clean()
+        for nome in self.CAMPOS_CON_DEFECTO:
+            if not datos.get(nome):
+                datos[nome] = Centro._meta.get_field(nome).get_default()
+        return datos
 
     def clean_slug(self):
         slug = self.cleaned_data.get('slug') or slugify(self.cleaned_data.get('nome', ''))

@@ -17,7 +17,8 @@
     {% translate "Antes de dar de alta o centro, comproba a documentación que acredita a súa existencia. O centro créase como «Pendente» e non será público ata que o actives." %}
   </p>
 
-  <form method="post" novalidate class="col-lg-8">
+  {# multipart/form-data é necesario para subir as tipografías e a imaxe #}
+  <form method="post" enctype="multipart/form-data" novalidate class="col-lg-8">
     {% csrf_token %}
     <fieldset class="mb-4">
       <legend class="h5">{% translate "Datos do centro" %}</legend>

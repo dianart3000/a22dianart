@@ -38,7 +38,7 @@ def inicio(request):
 @superusuario_plataforma
 @require_http_methods(['GET', 'POST'])
 def centro_novo(request):
-    form = CentroAltaForm(request.POST or None, prefix='centro')
+    form = CentroAltaForm(request.POST or None, request.FILES or None, prefix='centro')
     form_admin = AdministradorForm(request.POST or None, prefix='admin')
     if request.method == 'POST' and form.is_valid() and form_admin.is_valid():
         # Centro e administrador créanse xuntos ou non se crea ningún

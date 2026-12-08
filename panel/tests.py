@@ -1,5 +1,11 @@
-from django.test import TestCase
+import shutil
+import tempfile
+from io import BytesIO
+
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
 from django.urls import reverse
+from PIL import Image
 
 from bambi.probas import CONTRASINAL, crear_admin, crear_centro, crear_exemplar, crear_lector, crear_superusuario
 from catalogo.models import Exemplar
@@ -7,6 +13,23 @@ from centros.models import Centro
 from reservas.models import Reserva
 from reservas.servizos import crear_reserva
 from usuarios.models import Usuario
+
+# Os ficheiros subidos nos tests van a un cartafol temporal, nunca ao media/ real
+MEDIA_PROBAS = tempfile.mkdtemp(prefix='bambi-media-')
+
+
+def tearDownModule():
+    shutil.rmtree(MEDIA_PROBAS, ignore_errors=True)
+
+
+def imaxe_proba(nome='imaxe.png'):
+    ficheiro = BytesIO()
+    Image.new('RGB', (40, 20), '#7b1e2b').save(ficheiro, 'PNG')
+    return SimpleUploadedFile(nome, ficheiro.getvalue(), content_type='image/png')
+
+
+def fonte_proba(nome='titulos.woff2', contido=b'wOF2' + b'\x00' * 60):
+    return SimpleUploadedFile(nome, contido, content_type='font/woff2')
 
 
 class PermisosPanelTests(TestCase):
@@ -32,6 +55,31 @@ class PermisosPanelTests(TestCase):
         self.biblioteca.save()
         self.client.force_login(self.admin)
         self.assertEqual(self.client.get(reverse('panel:resumo', args=['biblioteca'])).status_code, 404)
+
+
+@override_settings(MEDIA_ROOT=MEDIA_PROBAS)
+class PortadaLibroTests(TestCase):
+    def test_sobe_portada_e_a_ficha_non_repite_o_centro(self):
+        centro = crear_centro(localizacion='Rúa da Proba, 1')
+        self.client.force_login(crear_admin(centro))
+        self.client.post(reverse('panel:exemplar_novo', args=[centro.slug]), {
+            'titulo': 'Con portada', 'autoria': 'A', 'estado': 'disponible', 'portada': imaxe_proba(),
+        })
+        exemplar = Exemplar.objects.get(titulo='Con portada')
+        self.assertTrue(exemplar.portada.name.startswith('portadas/'))
+
+        resposta = self.client.get(reverse('catalogo:detalle', args=[centro.slug, exemplar.pk]))
+        self.assertContains(resposta, exemplar.portada.url)
+        self.assertContains(resposta, 'Portada de Con portada')
+        self.assertNotContains(resposta, '<dt class="col-sm-3">Centro</dt>', html=False)
+
+        # Ao editar sen subir outra imaxe, consérvase a que había
+        self.client.post(reverse('panel:exemplar_editar', args=[centro.slug, exemplar.pk]), {
+            'titulo': 'Con portada', 'autoria': 'B', 'estado': 'disponible',
+        })
+        exemplar.refresh_from_db()
+        self.assertEqual(exemplar.autoria, 'B')
+        self.assertTrue(exemplar.portada)
 
 
 class CatalogoPanelTests(TestCase):
@@ -134,6 +182,7 @@ class EscaparatePanelTests(TestCase):
         self.assertContains(resposta, 'entre 1 e 30')
 
 
+@override_settings(MEDIA_ROOT=MEDIA_PROBAS)
 class PlataformaTests(TestCase):
     def setUp(self):
         self.client.force_login(crear_superusuario())
@@ -161,6 +210,39 @@ class PlataformaTests(TestCase):
         self.assertEqual(admin.rol, Usuario.Rol.ADMIN_CENTRO)
         self.assertTrue(admin.check_password(CONTRASINAL))
         self.assertIn(admin, centro.administradores.all())
+
+    def test_alta_sen_identidade_visual_usa_os_valores_por_defecto(self):
+        self.alta(**{'centro-cor_principal': '', 'centro-tipografia': ''})
+        centro = Centro.objects.get(slug='biblioteca-de-proba')
+        self.assertEqual((centro.cor_principal, centro.tipografia), ('#2f5d50', 'sans'))
+        self.assertFalse(centro.fonte_principal)
+
+    def test_alta_con_cores_tipografias_e_imaxe(self):
+        self.alta(**{
+            'centro-cor_principal': '#7b1e2b', 'centro-cor_secundaria': '#fbf3ea',
+            'centro-fonte_principal': fonte_proba(), 'centro-fonte_secundaria': fonte_proba('texto.ttf', b'\x00\x01\x00\x00' + b'\x00' * 60),
+            'centro-imaxe_cabeceira': imaxe_proba(),
+        })
+        centro = Centro.objects.get(slug='biblioteca-de-proba')
+        self.assertEqual(centro.cor_principal, '#7b1e2b')
+        self.assertTrue(centro.fonte_principal.name.startswith('fontes/'))
+        self.assertTrue(centro.fonte_secundaria.name.endswith('.ttf'))
+        self.assertTrue(centro.imaxe_cabeceira.name.startswith('cabeceiras/'))
+
+        # O escaparate carga as tipografías e amosa a imaxe
+        centro.estado = Centro.Estado.ACTIVO
+        centro.save()
+        resposta = self.client.get(reverse('centros:escaparate', args=[centro.slug]))
+        self.assertContains(resposta, f'url("{centro.fonte_principal.url}")')
+        self.assertContains(resposta, '"centro-secundaria"')
+        self.assertContains(resposta, centro.imaxe_cabeceira.url)
+
+    def test_rexeita_ficheiros_que_non_son_tipografias(self):
+        for ficheiro in [fonte_proba('falsa.ttf', b'<html>non son unha fonte</html>'), fonte_proba('fonte.exe')]:
+            with self.subTest(ficheiro=ficheiro.name):
+                resposta = self.alta(**{'centro-fonte_principal': ficheiro})
+                self.assertContains(resposta, 'is-invalid')
+                self.assertFalse(Centro.objects.exists())
 
     def test_slug_repetido_recibe_sufixo(self):
         crear_centro('biblioteca-de-proba')

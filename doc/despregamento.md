@@ -99,6 +99,8 @@ En **Static files**:
 | `/static/` | `/home/USUARIO/a22dianart/staticfiles` |
 | `/media/` | `/home/USUARIO/a22dianart/media` |
 
+En `media/` gárdase todo o que soben os centros: logos (`logos/`), tipografías (`fontes/`), imaxes de cabeceira (`cabeceiras/`) e portadas dos libros (`portadas/`). Non está no repositorio, así que convén facer copia desta carpeta xunto coa base de datos.
+
 ### Seguridade
 
 Activa **Force HTTPS** na sección *Security*.
@@ -127,6 +129,8 @@ python manage.py collectstatic --noinput
 ```
 
 E despois **Reload** na pestana Web.
+
+`migrate` e `collectstatic` non se poden saltar: cada prototipo pode engadir migracións (o prototipo 3 engade a personalización dos centros e as portadas dos libros) e ficheiros estáticos novos (o prototipo 3 engade `static/js/` e a tipografía `static/vendor/yellowtail/`). Sen eles, a web dá erro 500 ou aparece sen estilos.
 
 ## Problemas habituais
 
